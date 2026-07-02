@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Image to Text - OCR Transcriber</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Image to Text</h1>
+      <p class="subtitle">Upload an image and transcribe its text using in-browser OCR.</p>
+    </header>
+
+    <main>
+      <label for="fileInput" id="dropZone" class="drop-zone">
+        <input type="file" id="fileInput" accept="image/*" hidden />
+        <div class="drop-zone__prompt">
+          <span class="drop-zone__icon">📷</span>
+          <p>Click to choose an image or drag &amp; drop it here</p>
+          <p class="drop-zone__hint">PNG, JPG, WEBP supported</p>
+        </div>
+        <img id="previewImage" class="preview-image" alt="Selected preview" hidden />
+      </label>
+
+      <div class="actions">
+        <button id="analyzeBtn" disabled>Analyze &amp; Transcribe</button>
+        <button id="clearBtn" class="secondary" disabled>Clear</button>
+      </div>
+
+      <div id="progressWrap" class="progress-wrap" hidden>
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <span id="progressLabel">Preparing...</span>
+      </div>
+
+      <section class="result-section">
+        <div class="result-header">
+          <h2>Transcribed Text</h2>
+          <button id="copyBtn" class="secondary small" disabled>Copy</button>
+        </div>
+        <textarea id="resultText" placeholder="Transcribed text will appear here..." readonly></textarea>
+      </section>
+    </main>
+
+    <footer>
+      <p>OCR powered by <a href="https://github.com/naptha/tesseract.js" target="_blank" rel="noopener noreferrer">Tesseract.js</a> — runs entirely in your browser, no upload to any server.</p>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
